@@ -152,6 +152,14 @@
     border:1px solid transparent; border-radius:8px;
   }
   .touches button:hover{border-color:var(--sur-or)}
+
+  /* Proposition de changer de sens : le texte semble etre dans l'autre langue. */
+  .sens{margin-top:14px; padding:12px 14px; border:1px solid var(--accent); border-radius:10px;
+        background:var(--accent-clair)}
+  .sens p{margin:0 0 10px; font-size:.92rem; font-weight:600}
+  .sens-choix{display:flex; gap:8px; flex-wrap:wrap}
+  .sens-choix button{font-size:.85rem; padding:10px 16px; min-height:44px}
+  .sens-choix button.secondaire{background:transparent; border:1px solid var(--accent)}
   .retour-etat{font-size:.85rem; margin:10px 0 0; min-height:1.3em; color:var(--doux)}
   .retour-etat.ok{color:var(--accent)}
   .retour-etat.erreur{color:var(--alerte)}
@@ -228,6 +236,14 @@
         </div>
         <button type="button" id="traduire" data-i18n="btn.traduire">Traduire</button>
         <button type="button" id="effacer" class="secondaire" data-i18n="btn.effacer">Effacer</button>
+      </div>
+      <!-- Cache tant que le texte est dans la langue attendue (voir langue.js). -->
+      <div class="sens" id="sens" role="status" aria-live="polite" hidden>
+        <p id="sens-texte"></p>
+        <div class="sens-choix">
+          <button type="button" id="sens-changer"></button>
+          <button type="button" id="sens-garder" class="secondaire" data-i18n="sens.garder">Garder ce sens</button>
+        </div>
       </div>
       <p class="etat" id="etat" role="status" aria-live="polite"></p>
     </section>
@@ -309,6 +325,7 @@
 
 <script type="module">
 import { LANGUES, PULAAR_PRET, t } from './i18n.js';
+import { sensPropose } from './langue.js';
 
 const $ = (id) => document.getElementById(id);
 const source = $('source'), sortie = $('sortie'), etat = $('etat');
@@ -345,6 +362,7 @@ function appliquerLangue() {
   if (sortie.classList.contains('vide')) {
     sortie.textContent = t('sortie.vide', langue);
   }
+  majSens();
   // l'etiquette d'accessibilite du selecteur se traduit elle aussi
   barreLangues.setAttribute('aria-label', t('label.langue', langue));
   for (const b of document.querySelectorAll('#langues button')) {
@@ -414,9 +432,52 @@ function majClavierSource() {
 direction.addEventListener('change', majClavierSource);
 majClavierSource();
 
+// ── Langue du texte saisi ─────────────────────────────────────────────────
+// Du pulaar tape dans le sens francais → pulaar (ou l'inverse) fait inventer le
+// modele. La page propose alors l'autre sens, sans jamais le changer seule.
+// `gardes` : les textes pour lesquels le visiteur a choisi de garder son sens.
+const gardes = new Set();
+let minuterieSens = null;
+
+function sensAProposer() {
+  const texte = source.value.trim();
+  return gardes.has(`${direction.value} ${texte}`) ? null : sensPropose(texte, direction.value);
+}
+
+function majSens() {
+  clearTimeout(minuterieSens);
+  const propose = sensAProposer();
+  if (propose) {
+    const vers = propose === 'pul → fr' ? 'fr' : 'pul';
+    $('sens-texte').textContent = t(vers === 'fr' ? 'sens.est_pul' : 'sens.est_fr', langue);
+    $('sens-changer').textContent = t(vers === 'fr' ? 'sens.vers_fr' : 'sens.vers_pul', langue);
+  }
+  $('sens').hidden = !propose;
+  return propose;
+}
+direction.addEventListener('change', majSens);
+
+$('sens-changer').addEventListener('click', () => {
+  const propose = sensAProposer();
+  if (!propose || btn.disabled) return;
+  direction.value = propose;
+  direction.dispatchEvent(new Event('change'));
+  traduire();
+});
+$('sens-garder').addEventListener('click', () => {
+  if (btn.disabled) return;
+  gardes.add(`${direction.value} ${source.value.trim()}`);
+  majSens();
+  traduire();
+});
+
 // ── Traduction ────────────────────────────────────────────────────────────
 source.addEventListener('input', () => {
   $('compteur').textContent = source.value.length;
+  // Une proposition deja affichee se met a jour tout de suite ; une nouvelle
+  // attend la fin de la frappe, pour ne pas clignoter a chaque lettre.
+  clearTimeout(minuterieSens);
+  if ($('sens').hidden) minuterieSens = setTimeout(majSens, 600); else majSens();
 });
 
 function viderSortie() {
@@ -430,6 +491,7 @@ $('effacer').addEventListener('click', () => {
   etat.textContent = ''; etat.className = 'etat';
   $('compteur').textContent = '0';
   masquerRetour();
+  majSens();
   source.focus();
 });
 
@@ -542,6 +604,10 @@ function arreterChrono() { if (chrono) { clearInterval(chrono); chrono = null; }
 async function traduire() {
   const texte = source.value.trim();
   if (!texte) { source.focus(); return; }
+  // Le visiteur choisit d'abord : traduire dans l'autre sens, ou garder le sien.
+  if (majSens()) { $('sens-changer').focus(); return; }
+  // Le sens est fige ici : le changer pendant l'attente ne doit pas fausser l'avis.
+  const sens = direction.value;
 
   btn.disabled = true;
   sortie.classList.remove('vide');
@@ -552,7 +618,7 @@ async function traduire() {
     const rep = await fetch('/api/translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ texte, direction: direction.value }),
+      body: JSON.stringify({ texte, direction: sens }),
     });
     const data = await rep.json();
     arreterChrono();
@@ -572,7 +638,7 @@ async function traduire() {
     // `data.retours` vaut false tant que Supabase n'est pas configuré : mieux
     // vaut pas de bloc du tout qu'un bouton qui répond « pas encore activé ».
     if (data.retours) {
-      juge = { texte, direction: direction.value, traduction: data.traduction };
+      juge = { texte, direction: sens, traduction: data.traduction };
       retour.hidden = false;
     }
   } catch (err) {

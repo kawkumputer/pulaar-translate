@@ -56,6 +56,12 @@ export const TEXTES = {
     'sortie.vide':      'La traduction s’affichera ici.',
     'dir.fr_pul':       'Français → Pulaar',
     'dir.pul_fr':       'Pulaar → Français',
+    // Affiché quand le texte saisi n'est pas dans la langue du sens choisi.
+    'sens.est_pul':     'Ce texte semble être en pulaar.',
+    'sens.vers_fr':     'Traduire en français',
+    'sens.est_fr':      'Ce texte semble être en français.',
+    'sens.vers_pul':    'Traduire en pulaar',
+    'sens.garder':      'Garder ce sens',
     'btn.traduire':     'Traduire',
     'btn.effacer':      'Effacer',
     'etat.encours':     'Traduction en cours…',
@@ -120,6 +126,12 @@ export const TEXTES = {
     // quel : la fleche est une convention typographique, pas une traduction.
     'dir.fr_pul':       'Farayse - Pulaar',
     'dir.pul_fr':       'Pulaar - Farayse',
+    // 2026-12-20 : à traduire par Hamath (en attendant, repli sur le français).
+    'sens.est_pul':     '',
+    'sens.vers_fr':     '',
+    'sens.est_fr':      '',
+    'sens.vers_pul':    '',
+    'sens.garder':      '',
     'btn.traduire':     'Pirgol',
     'btn.effacer':      'Moomtu',           // quotidien : Effaces → moomtu
     'etat.encours':     'Firo ngo ina he bolol',
