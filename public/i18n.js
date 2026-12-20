@@ -36,7 +36,7 @@ export const TEXTES = {
     // après avoir fait défiler la page. La seconde ligne est composée un peu
     // plus petite pour que le bloc reste léger à mesure que la liste grandit.
     'credits.fonde':    'Fondé par Hamath Kane et Abou Sy',
-    'credits.avec':     'Contributions de Bocar Amadou Ba (ARPRIM), Alassane Mountaga Sall « Dembel », Hamet Amadou Ly, Bacca Bah, Oumar El Hadj Thiam et Amadou Malal Gueye, sur le traducteur comme sur le modèle de langue en développement.',
+    'credits.avec':     'Contributions de Bocar Amadou Ba (ARPRIM), Alassane Mountaga Sall « Dembel », Hamet Amadou Ly, Bacca Bah, Oumar El Hadj Thiam, Amadou Malal Gueye et El-Hacen Diallo, sur le traducteur comme sur le modèle de langue en développement.',
     // Mesuré le 2026-09-19 sur dix traductions, après le chargement du modèle
     // en float16 : médiane 0,7 s, maximum 4,8 s sur le tout premier appel.
     // Cinq secondes couvrent donc le pire cas observé, là où « deux » le
@@ -110,7 +110,7 @@ export const TEXTES = {
     // de l'association, celui que porte la ligne française — deux sigles
     // différents sur la même page seraient une faute visible. Et les guillemets
     // droits passés en chevrons, pour s'accorder au reste du site.
-    'credits.avec':     'Wallidiiɓe Bokara Aamadu Bah (ARPRIM), Alasan Muntagaa Sal « Dembel », Hammee Aamadu Lih, Bacca Bah, Umar Elhajji Caam e Aamadu Malal Gey, to bannge firo e to mbaadi loosɗingol.',
+    'credits.avec':     'Wallidiiɓe Bokara Aamadu Bah (ARPRIM), Alasan Muntagaa Sal « Dembel », Hammee Aamadu Lih, Bacca Bah, Umar Elhajji Caam, Aamadu Malal Gey e El-Hacen Diallo, to bannge firo e to mbaadi loosɗingol.',
     // Espace double retirée dans « haa  hojom ».
     'avis':             'Model o yiilotoo ko dow GPU feccito : limee les hojomaaji joy kala firo. Adiingo ngo caggal daawal ina waawi yahde haa hojom, fotde ko gollorgal ngal ina seerta e faɗɗere.',
     'label.source':     'Winndannde iwdi (lasli).',
@@ -126,12 +126,12 @@ export const TEXTES = {
     // quel : la fleche est une convention typographique, pas une traduction.
     'dir.fr_pul':       'Farayse - Pulaar',
     'dir.pul_fr':       'Pulaar - Farayse',
-    // 2026-12-20 : à traduire par Hamath (en attendant, repli sur le français).
-    'sens.est_pul':     '',
-    'sens.vers_fr':     '',
-    'sens.est_fr':      '',
-    'sens.vers_pul':    '',
-    'sens.garder':      '',
+    // 2026-12-20 : textes de Hamath.
+    'sens.est_pul':     'Ndee winndannde ina wayi no ko e pulaar.',
+    'sens.vers_fr':     'Fir e Farayse',
+    'sens.est_fr':      'Ina wayi no ndee winndannde woni ko e farayse.',
+    'sens.vers_pul':    'Fir e Pulaar',
+    'sens.garder':      'Woppir nii',
     'btn.traduire':     'Pirgol',
     'btn.effacer':      'Moomtu',           // quotidien : Effaces → moomtu
     'etat.encours':     'Firo ngo ina he bolol',
