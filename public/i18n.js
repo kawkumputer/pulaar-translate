@@ -110,7 +110,7 @@ export const TEXTES = {
     // de l'association, celui que porte la ligne française — deux sigles
     // différents sur la même page seraient une faute visible. Et les guillemets
     // droits passés en chevrons, pour s'accorder au reste du site.
-    'credits.avec':     'Wallidiiɓe Bokara Aamadu Bah (ARPRIM), Alasan Muntagaa Sal « Dembel », Hammee Aamadu Lih, Bacca Bah, Umar Elhajji Caam, Aamadu Malal Gey e El-Hacen Diallo, to bannge firo e to mbaadi loosɗingol.',
+    'credits.avec':     'Wallidiiɓe Bokara Aamadu Bah (ARPRIM), Alasan Muntagaa Sal « Dembel », Hammee Aamadu Lih, Bacca Bah, Umar Elhajji Caam, Aamadu Malal Gey e Elhasan Jallo, to bannge firo e to mbaadi loosɗingol.',
     // Espace double retirée dans « haa  hojom ».
     'avis':             'Model o yiilotoo ko dow GPU feccito : limee les hojomaaji joy kala firo. Adiingo ngo caggal daawal ina waawi yahde haa hojom, fotde ko gollorgal ngal ina seerta e faɗɗere.',
     'label.source':     'Winndannde iwdi (lasli).',
